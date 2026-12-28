@@ -18,7 +18,7 @@ function NoodleUpdate() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:9070/noodle/${num}`)
+      .get(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/noodle/${num}`)
       .then((res) => {
         console.log('서버 응답 값 : ', res.data);
         setForm(res.data);
@@ -39,7 +39,7 @@ function NoodleUpdate() {
     e.preventDefault();
 
     axios
-      .put(`http://localhost:9070/noodle/${num}`, {
+      .put(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/noodle/${num}`, {
         name: form.name,
         company: form.company,
         kind: form.kind,
