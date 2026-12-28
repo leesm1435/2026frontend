@@ -21,7 +21,7 @@ function QuestionList() {
   // 2. question db에 등록된글 조회하여 가져오기
   const loadData = (e) => {
     axios
-      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/api/question')
+      .get('http://localhost:9070/api/question')
       .then(res => setData(res.data))
       .catch(err => console.log(err))
   }

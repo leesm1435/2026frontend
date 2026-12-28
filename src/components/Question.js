@@ -34,7 +34,7 @@ function Question() {
     }
 
     axios
-      .post('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/api/question', formData)
+      .post('http://localhost:9070/api/question', formData)
       .then(() => {
         alert('문의 사항이 접수되었습니다.');
         setFormData({
