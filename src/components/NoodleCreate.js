@@ -27,7 +27,7 @@ function NoodleCreate() {
     e.preventDefault();
 
     axios
-      .post(`http://localhost:9070/noodle`, form)
+      .post(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/noodle`, form)
       .then(() => {
         alert('등록 성공');
         navigate('/noodle');
