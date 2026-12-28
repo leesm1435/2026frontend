@@ -39,7 +39,7 @@ function Join2() {
     // backend서버 측에 post방식으로 데이터값을 전달
     // 성공시 내용
     try {
-      await axios.post('http://localhost:9070/register2', {
+      await axios.post('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/register2', {
         username:form.username,
         password:form.password,
         tel:form.tel,
