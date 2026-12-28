@@ -40,7 +40,7 @@ function Noodle() {
   const pageNumbers = Array.from({length : lastPage-startPage+1}, (_,i) => startPage+i);
   const loadData = () => {
     axios
-    .get('http://localhost:9070/noodle')
+    .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/noodle')
     .then((res) => {
       setData(res.data);
       setNoodleCount(res.data.length);
@@ -55,7 +55,7 @@ function Noodle() {
   const deleteData = (num) => {
     if(window.confirm('정말로 삭제하시겠습니까?')) {
       axios
-        .delete(`http://localhost:9070/noodle/${num}`)
+        .delete(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/noodle/${num}`)
         .then(() => {
           alert('데이터가 성공적으로 삭제되었습니다.')
           loadData();
