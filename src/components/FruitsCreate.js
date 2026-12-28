@@ -25,7 +25,7 @@ function FruitsCreate() {
     e.preventDefault();
 
     axios
-      .post(`http://localhost:9070/fruits`, form)
+      .post(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/fruits`, form)
       .then(() => {
         alert('등록 성공');
         navigate('/fruits');
