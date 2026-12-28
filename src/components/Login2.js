@@ -45,7 +45,7 @@ function Login2() {
 
     // 성공시
     try{
-      const res = await axios.post('http://localhost:9070/login2', form);
+      const res = await axios.post('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login2', form);
 
       // 사용자 인증이 끝나면 '토큰'값으로 저장
       localStorage.setItem('token', res.data.token);
