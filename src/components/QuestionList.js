@@ -33,15 +33,14 @@ function QuestionList() {
 
 // 날짜 형식 변환 함수
 const formatDate = (date) => {
-  const d = new Date(date);
-
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  return new Date(date).toLocaleDateString('ko-KR', {
+    timeZone: 'Asia/Seoul'
+  });
 }
 
-// 오늘 날짜
-const now = new Date();
-
-const today = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+const today = new Date().toLocaleDateString('ko-KR', {
+  timeZone: 'Asia/Seoul'
+});
 
   return (
     <section className='qnalist'>
