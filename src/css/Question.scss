@@ -1,0 +1,270 @@
+
+@charset "utf-8";
+
+// 문의하기 작성 폼
+.qna_form {
+  width: 100%;
+  background: linear-gradient(
+    to bottom,
+    #e9e17d 0%,
+    #a6c17b 35%,
+    #4b986c 70%,
+    #16805e 100%
+  );
+
+  > .qna {
+    width: 60%;
+    margin: 0 auto;
+
+    > h3 {
+      font-size: 40px;
+      text-align: right;
+      padding: 20px 0px;
+    }
+
+    > .left_form {
+      width: 49.5%;
+      height: 200px;
+      float: left;
+
+      > p {
+        display: flex;
+        align-items: center;
+        height: 60px;
+        margin-bottom: 6px;
+        padding: 0 12px;
+        box-sizing: border-box;
+        background: rgba(17, 17, 17, 0.8);
+        border-radius: 5px;
+
+        > label {
+          width: 75px;
+          color: #fff;
+          font-size: 16px;
+        }
+
+        > input {
+          width: 100%;
+          height: 40px;
+          border: none;
+          outline: none;
+          background: transparent;
+          color: #fff;
+          font-size: 16px;
+
+          &::placeholder {
+            color: #8a8a8a;
+          }
+        }
+      }
+    }
+
+    > .right_form {
+      width: 49.5%;
+      height: 200px;
+      float: right;
+
+      > p {
+        height: 200px;
+        align-items: center;
+        padding: 10px;
+        box-sizing: border-box;
+        background: rgba(17, 17, 17, 0.8);
+        border-radius: 5px;
+
+        > label {
+          width: 75px;
+          color: #fff;
+          font-size: 16px;
+        }
+
+        > textarea {
+          width: 100%;
+          height: 150px;
+          margin-top: 10px;
+          border: none;
+          outline: none;
+          background: transparent;
+          color: #fff;
+          font-size: 16px;
+
+          &::placeholder {
+            color: #8a8a8a;
+          }
+        }
+      }
+    }
+
+    > .agree {
+      clear: both;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 0px;
+
+      > p {
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+
+        > input {
+          width: 20px;
+          height: 20px;
+          margin-right: 10px;
+          accent-color: #222;
+          cursor: pointer;
+        }
+
+        > label {
+          font-size: 16px;
+          color: #fff;
+          text-align: left;
+        }
+      }
+
+      > button {
+        width: 49.5%;
+        height: 53px;
+        border: none;
+        border-radius: 6px;
+        background: #111;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+          background: #333;
+        }
+      }
+    }
+  }
+}
+
+
+// 관리자 페이지 - 문의하기 목록
+.qnalist {
+  width: 100%;
+  padding: 60px 0;
+  box-sizing: border-box;
+
+  > h2 {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto 35px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #222;
+    text-align: right;
+  }
+
+  > table {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+    // 각 열 너비 지정
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 3%;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      width: 6%;
+    }
+
+    th:nth-child(3),
+    td:nth-child(3) {
+      width: 10%;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4) {
+      width: 12%;
+    }
+
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 54%;
+    }
+
+    th:nth-child(6),
+    td:nth-child(6) {
+      width: 15%;
+    }
+
+    // 테이블 제목
+    > thead {
+      background: #222;
+      color: #fff;
+
+      > tr {
+        > th {
+          padding: 5px 8px;
+          font-size: 15px;
+          font-weight: 600;
+          border: 1px solid #444;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    // 테이블 내용
+    > tbody {
+      > tr {
+        transition: 0.3s;
+
+        &:hover {
+          background: #e9f0df;
+        }
+
+        > td {
+          padding: 5px 8px;
+          font-size: 14px;
+          color: #333;
+          text-align: center;
+          border: 1px solid #ddd;
+          box-sizing: border-box;
+          overflow-wrap: anywhere;
+
+          // 문의내용
+          &:nth-child(5) {
+            text-align: left;
+            padding-left: 15px;
+            
+          }
+
+          // NEW 아이콘
+          > .new_icon {
+            display: inline-block;
+            width: 15px;
+            margin-left: 8px;
+            vertical-align: middle;
+          }
+
+          // 문의내용 텍스트
+          > .qna_text {
+            display: inline-block;
+            max-width: calc(100% - 30px);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 페이지네이션
+.qna_pagination {
+  text-align: center;
+  margin-top: 20px;
+}

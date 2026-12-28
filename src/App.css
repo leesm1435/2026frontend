@@ -1,0 +1,169 @@
+@charset "utf-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+* {margin: 0; padding: 0;}
+ol, ul , li {list-style: none;}
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+a {
+  color: #333;
+  text-decoration: none;
+  font-size: 16px;
+}
+a:hover {text-decoration: underline;}
+button {border: none;}
+header {padding: 10px 0px 0px 0px;}
+header h1 {font-size: 23px; text-indent: 30px;}
+main {padding: 14px;}
+main h2 {color: #f00; line-height: 60px;}
+nav {
+  background: #00f;
+  line-height: 50px; padding-left: 10px;
+}
+nav ul {
+  display: flex;
+  /* width: 700px; */
+  justify-content: space-around;
+
+}
+nav a {color: #fff;}
+
+/* backend에서 가져온 데이터 출력 서식 */
+table {
+  width: 760px;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+}
+
+.table_bottom {
+  margin-top: 10px;
+}
+
+table caption {display: none;}
+th {
+  background: #222;
+  color: #fff;
+  font-weight: normal;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  line-height: 40px; text-align: center;
+}
+
+.data_list th:first-child {width: 8%;}
+.data_list th:nth-child(2) {width: 20%;}
+.data_list th:nth-child(3) {width: 20%;}
+.data_list th:nth-child(4) {width: 22%;}
+
+/* 버튼 그룹 서식 */
+.btn_group {
+  width: 760px;
+  padding: 10px 0px;
+  text-align: right;
+}
+/* 버튼 개별 서식 */
+.btn {
+  border: none;
+  background: #fff;
+  padding: 4px 22px;
+  color: #fff;
+  cursor: pointer;
+}
+.login_btn {background: rgb(153, 101, 23);}
+.write_btn {background: #b36703;}
+.update_btn {background: rgb(10, 144, 253);}
+.insert_btn {background: rgb(59, 194, 70);}
+.del_btn {background: #ff4949;}
+
+/* 푸터서식 */
+footer {background: #333;}
+footer address {
+  line-height: 40px;
+  text-align: center;
+  font-style: normal;
+  color: #fff;
+}
+
+
+/* 로그인 폼 전체 */
+.loginform {
+  width: 350px;
+  padding: 25px;
+  background: #fff;
+}
+
+/* 각 입력 영역 */
+.loginform p {
+  margin-bottom: 18px;
+}
+
+/* 라벨 */
+.loginform label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+/* 입력창 */
+.loginform input[type="text"],
+.loginform input[type="password"] {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+/* 입력창 포커스 */
+.loginform input:focus {
+  border-color: #3498db;
+}
+
+/* 로그인 버튼 */
+.loginform input[type="submit"] {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 5px;
+  background: #3498db;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 버튼 마우스 오버 */
+.loginform input[type="submit"]:hover {
+  background: #217dbb;
+}
+
+.findjoinbox {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 링크 */
+.loginform a {
+  color: #333;
+  text-decoration: none;
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.loginform a:hover {
+  color: #3498db;
+  text-decoration: underline;
+}
+
+/* 로그인 실패 메시지 */
+.loginform p[style] {
+  font-size: 16px;
+}

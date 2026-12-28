@@ -1,0 +1,218 @@
+.qna_form {
+  width: 100%;
+  background: linear-gradient(to bottom, #e9e17d 0%, #a6c17b 35%, #4b986c 70%, #16805e 100%);
+}
+.qna_form > .qna {
+  width: 60%;
+  margin: 0 auto;
+}
+.qna_form > .qna > h3 {
+  font-size: 40px;
+  text-align: right;
+  padding: 20px 0px;
+}
+.qna_form > .qna > .left_form {
+  width: 49.5%;
+  height: 200px;
+  float: left;
+}
+.qna_form > .qna > .left_form > p {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: rgba(17, 17, 17, 0.8);
+  border-radius: 5px;
+}
+.qna_form > .qna > .left_form > p > label {
+  width: 75px;
+  color: #fff;
+  font-size: 16px;
+}
+.qna_form > .qna > .left_form > p > input {
+  width: 100%;
+  height: 40px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+}
+.qna_form > .qna > .left_form > p > input::-moz-placeholder {
+  color: #8a8a8a;
+}
+.qna_form > .qna > .left_form > p > input::placeholder {
+  color: #8a8a8a;
+}
+.qna_form > .qna > .right_form {
+  width: 49.5%;
+  height: 200px;
+  float: right;
+}
+.qna_form > .qna > .right_form > p {
+  height: 200px;
+  align-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+  background: rgba(17, 17, 17, 0.8);
+  border-radius: 5px;
+}
+.qna_form > .qna > .right_form > p > label {
+  width: 75px;
+  color: #fff;
+  font-size: 16px;
+}
+.qna_form > .qna > .right_form > p > textarea {
+  width: 100%;
+  height: 150px;
+  margin-top: 10px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+}
+.qna_form > .qna > .right_form > p > textarea::-moz-placeholder {
+  color: #8a8a8a;
+}
+.qna_form > .qna > .right_form > p > textarea::placeholder {
+  color: #8a8a8a;
+}
+.qna_form > .qna > .agree {
+  clear: both;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0px;
+}
+.qna_form > .qna > .agree > p {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+.qna_form > .qna > .agree > p > input {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  accent-color: #222;
+  cursor: pointer;
+}
+.qna_form > .qna > .agree > p > label {
+  font-size: 16px;
+  color: #fff;
+  text-align: left;
+}
+.qna_form > .qna > .agree > button {
+  width: 49.5%;
+  height: 53px;
+  border: none;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.qna_form > .qna > .agree > button:hover {
+  background: #333;
+}
+
+.qnalist {
+  width: 100%;
+  padding: 60px 0;
+  box-sizing: border-box;
+}
+.qnalist > h2 {
+  width: 85%;
+  max-width: 1200px;
+  margin: 0 auto 35px;
+  font-size: 36px;
+  font-weight: 700;
+  color: #222;
+  text-align: right;
+}
+.qnalist > table {
+  width: 85%;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+.qnalist > table th:nth-child(1),
+.qnalist > table td:nth-child(1) {
+  width: 3%;
+}
+.qnalist > table th:nth-child(2),
+.qnalist > table td:nth-child(2) {
+  width: 6%;
+}
+.qnalist > table th:nth-child(3),
+.qnalist > table td:nth-child(3) {
+  width: 10%;
+}
+.qnalist > table th:nth-child(4),
+.qnalist > table td:nth-child(4) {
+  width: 12%;
+}
+.qnalist > table th:nth-child(5),
+.qnalist > table td:nth-child(5) {
+  width: 54%;
+}
+.qnalist > table th:nth-child(6),
+.qnalist > table td:nth-child(6) {
+  width: 15%;
+}
+.qnalist > table > thead {
+  background: #222;
+  color: #fff;
+}
+.qnalist > table > thead > tr > th {
+  padding: 5px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid #444;
+  white-space: nowrap;
+}
+.qnalist > table > tbody > tr {
+  transition: 0.3s;
+}
+.qnalist > table > tbody > tr:hover {
+  background: #e9f0df;
+}
+.qnalist > table > tbody > tr > td {
+  padding: 5px 8px;
+  font-size: 14px;
+  color: #333;
+  text-align: center;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.qnalist > table > tbody > tr > td:nth-child(5) {
+  text-align: left;
+  padding-left: 15px;
+}
+.qnalist > table > tbody > tr > td > .new_icon {
+  display: inline-block;
+  width: 15px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.qnalist > table > tbody > tr > td > .qna_text {
+  display: inline-block;
+  max-width: calc(100% - 30px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.qna_pagination {
+  text-align: center;
+  margin-top: 20px;
+}/*# sourceMappingURL=Question.css.map */
