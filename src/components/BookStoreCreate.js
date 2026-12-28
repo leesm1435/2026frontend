@@ -71,7 +71,7 @@ function BookStoreCreate() {
     e.preventDefault();
 
     axios
-      .post(`http://localhost:9070/bookstore`, form)
+      .post(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/bookstore`, form)
       .then(() => {
         alert('상품 등록 완료');
         navigate('/bookstore');
