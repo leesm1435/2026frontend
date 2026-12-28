@@ -26,7 +26,7 @@ function GoodsCreate() {
 
     // 비동기함수로 backend에 자료를 넘겨서 답장을 받습니다.
       axios
-      .post(`http://localhost:9070/goods`, form)
+      .post(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/goods`, form)
       .then(() => {
         alert('상품 등록 성공');
         navigate('/goods'); //상품 등록페이지로 이동하기
