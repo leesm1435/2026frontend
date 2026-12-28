@@ -17,7 +17,7 @@
   // 2. 사용자가 선택한 데이터를 backend에서 조회하여 가져옴
   useEffect(() => {
     axios
-      .get(`http://localhost:9070/goods/${g_code}`)
+      .get(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/goods/${g_code}`)
       
       // 데이터 로딩 성공
       .then((res) => {
@@ -49,7 +49,7 @@
       e.preventDefault();
 
       axios
-        .put(`http://localhost:9070/goods/${g_code}`, {
+        .put(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/goods/${g_code}`, {
           g_name:form.g_name,
           g_cost:form.g_cost
         })
