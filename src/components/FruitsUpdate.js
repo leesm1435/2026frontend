@@ -14,7 +14,7 @@ function FruitsUpdate() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:9070/fruits/${num}`)
+      .get(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/fruits/${num}`)
       .then((res) => {
         console.log('서버 응답 값 : ', res.data);
         setForm(res.data);
@@ -35,7 +35,7 @@ function FruitsUpdate() {
     e.preventDefault();
 
     axios
-      .put(`http://localhost:9070/fruits/${num}`, {
+      .put(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/fruits/${num}`, {
         name:form.name,
         price:form.price,
         color:form.color,
