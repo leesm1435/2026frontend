@@ -42,7 +42,7 @@ function Fruits() {
 
   const loadData = () => {
     axios
-      .get('http://localhost:9070/fruits')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/fruits')
       .then((res) => {
         setData(res.data);
         setFruitsCount(res.data.length);
@@ -57,7 +57,7 @@ function Fruits() {
   const deleteData = (num) => {
     if(window.confirm('정말로 삭제하시겠습니까?')) {
       axios
-        .delete(`http://localhost:9070/fruits/${num}`)
+        .delete(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/fruits/${num}`)
         .then(() => {
           loadData();
         })
