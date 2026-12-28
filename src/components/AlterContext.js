@@ -18,7 +18,7 @@ export function AlterProvider({children}) {
   // 비동기 방식으로 백엔드에 접근하여 각 테이터 개수를 가져옵니다.
   useEffect(() => {
     axios
-      .get('http://localhost:9070/goods')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/goods')
       .then(res => setGoodsCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
@@ -27,7 +27,7 @@ export function AlterProvider({children}) {
       });
 
     axios
-      .get('http://localhost:9070/fruits')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/fruits')
       .then(res => setFruitsCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
@@ -36,7 +36,7 @@ export function AlterProvider({children}) {
       });
 
     axios
-      .get('http://localhost:9070/bookstore')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/bookstore')
       .then(res => setBookstoreCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
@@ -45,7 +45,7 @@ export function AlterProvider({children}) {
       });
 
     axios
-      .get('http://localhost:9070/noodle')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/noodle')
       .then(res => setNoodleCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
@@ -54,7 +54,7 @@ export function AlterProvider({children}) {
       });
 
     axios
-      .get('http://localhost:9070/api/question')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/api/question')
       .then(res => setQnaCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
@@ -63,7 +63,7 @@ export function AlterProvider({children}) {
       });
 
     axios
-      .get('http://localhost:9070/login')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login')
       .then(res => setLoginCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
@@ -72,7 +72,7 @@ export function AlterProvider({children}) {
       });
       
     axios
-      .get('http://localhost:9070/login2')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login2')
       .then(res => setLogin2Count(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
