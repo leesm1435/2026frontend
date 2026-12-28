@@ -43,7 +43,7 @@ const formatDate = (date) => {
 // 오늘 날짜 (한국 시간)
 const today = new Date().toLocaleDateString('sv-SE', {
   timeZone: 'Asia/Seoul'
-}).replaceAll('-', '. ');
+}).replaceAll('-', '.').replace(/^(\d{4})\.(\d{2})\.(\d{2})$/, '$1. $2. $3.');
 
   return (
     <section className='qnalist'>
