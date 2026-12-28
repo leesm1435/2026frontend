@@ -31,15 +31,17 @@ function QuestionList() {
     loadData();
   },[]); // []번 배열일 경우 loadData 한번만 불러옴
 
-  // 4. 날짜 데이터에서 시간을 뺀 날짜만 표시하기 위한 함수
-  const formatDate = (date) => {
-    const d = new Date(date);
+// 날짜 형식 변환 함수
+const formatDate = (date) => {
+  const d = new Date(date);
 
-    return d.toLocaleDateString('ko-KR');
-  }
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
 
-  // 오늘 날짜인 경우에만 'new'아이콘 나오게 하기
-  const today = new Date().toLocaleDateString('ko-KR');
+// 오늘 날짜
+const now = new Date();
+
+const today = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
 
   return (
     <section className='qnalist'>
