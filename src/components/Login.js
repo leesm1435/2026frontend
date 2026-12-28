@@ -15,7 +15,7 @@ function Login() {
 
   const loadData = () => {
     axios
-      .get("http://localhost:9070/login") // 해당주소로 요청한 json데이터 파일을 db에서 가져옵니다.
+      .get("https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login") // 해당주소로 요청한 json데이터 파일을 db에서 가져옵니다.
       .then((res) => {
         // 성공시 내용 작성
         setLoginCount(res.data.length);
@@ -45,7 +45,7 @@ function Login() {
 
     // 성공시 실행할 내용
     try {
-      const res = await axios.post('http://localhost:9070/login', form);
+      const res = await axios.post('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login', form);
 
       // 사용자 인증이 끝나면 '토큰' 발급
       localStorage.setItem('token', res.data.token);
