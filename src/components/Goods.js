@@ -41,7 +41,7 @@ function Goods() {
   // 1. 상품 리스트 조회하기(출력)
   const loadData = () => {
     axios
-      .get('http://localhost:9070/goods')
+      .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/goods')
       // 요청 성공시
       .then(res => {
         setData(res.data);
