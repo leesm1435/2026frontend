@@ -32,15 +32,18 @@ function QuestionList() {
   },[]); // []번 배열일 경우 loadData 한번만 불러옴
 
 // 날짜 형식 변환 함수
+// 날짜 형식 변환 함수
 const formatDate = (date) => {
-  return new Date(date).toLocaleDateString('ko-KR', {
-    timeZone: 'Asia/Seoul'
-  });
+  const dateString = String(date).substring(0, 10);
+  const [year, month, day] = dateString.split('-');
+
+  return `${year}. ${month}. ${day}.`;
 }
 
-const today = new Date().toLocaleDateString('ko-KR', {
+// 오늘 날짜 (한국 시간)
+const today = new Date().toLocaleDateString('sv-SE', {
   timeZone: 'Asia/Seoul'
-});
+}).replaceAll('-', '. ');
 
   return (
     <section className='qnalist'>
