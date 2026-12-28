@@ -37,6 +37,7 @@ function AppContent() {
     lineHeight:'22px',
     fontWeight:'bold'
   }
+  console.log('현재 Q&A 개수:', qnaCount);
   return (
     <>
       <BrowserRouter>
