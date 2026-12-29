@@ -1,5 +1,4 @@
-import React, { use, useState } from 'react'
-import { useNavigate } from 'react-router';
+import React, { useState } from 'react'
 import '../css/Question.css'
 import axios from 'axios'
 import QuestionList from './QuestionList';
@@ -11,7 +10,7 @@ function Question() {
     email:'',
     content:''
   });
-  const navigate = useNavigate();
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const [agree, setAgree] = useState(false);
 
@@ -43,10 +42,13 @@ function Question() {
           email:'',
           content:''
         })
-        navigate('/question');
         setAgree(false);
+        setRefreshKey(prev => prev + 1);
       })
-      .catch(err => console.log(err))
+      .catch(err => {
+        console.log(err);
+        alert('문의 사항 접수에 실패했습니다.');
+      })
   }
 
   return (
@@ -92,6 +94,7 @@ function Question() {
                   placeholder='이메일 주소를 입력하세요.'
                   value={formData.email}
                   onChange={handleChange}
+                  required
                 />
               </p>
             </div>
@@ -127,7 +130,7 @@ function Question() {
           </div>
         </form>
       </section>
-      <QuestionList />
+      <QuestionList refreshKey={refreshKey} />
     </div>
   )
 }

@@ -18,7 +18,7 @@ function Login() {
       .get("https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login") // 해당주소로 요청한 json데이터 파일을 db에서 가져옵니다.
       .then((res) => {
         // 성공시 내용 작성
-        setLoginCount(res.data.length);
+        setLoginCount(res.data.count ?? res.data.length ?? 0);
       })
       .catch((err) => console.log(err)); // 살패시 내용 작성
   };
@@ -133,7 +133,7 @@ function Login() {
 
         <dt>2. 데이터 입력 테스트, 회원 정보 입력하기(INSERT INTO)</dt>
         <dd>
-          INSERT INTO USER (username, password) values  <br />
+          INSERT INTO users (username, password) values  <br />
             ('aaaaa', '1234'), <br />
             ('bbbbb', '1234'), <br />
             ('ccccc', '1234'), <br />

@@ -73,6 +73,8 @@ function Join2() {
       tel: '',
       email:''
     });
+    setError('');
+    setSuccess('');
   }
   return (
     <section>
@@ -87,6 +89,7 @@ function Join2() {
             onChange={handleChange}
             value={form.username}
             placeholder='아이디를 입력하세요.'
+            required
           />
         </p>
 
@@ -99,11 +102,12 @@ function Join2() {
             onChange={handleChange}
             value={form.password}
             placeholder='패스워드를 입력하세요.'
+            required
           />
         </p>
 
         <p>
-          <label htmlFor='password2'>패스워드 : </label>
+          <label htmlFor='password2'>패스워드 확인 : </label>
           <input 
             type='password'
             name='password2'
@@ -111,6 +115,7 @@ function Join2() {
             onChange={handleChange}
             value={form.password2}
             placeholder='패스워드를 한 번 더 입력하세요.'
+            required
           />
         </p>
 
@@ -123,6 +128,7 @@ function Join2() {
             onChange={handleChange}
             value={form.tel}
             placeholder='전화번호를 입력하세요. 000-0000-0000'
+            required
           />
         </p>
 
@@ -135,6 +141,7 @@ function Join2() {
             onChange={handleChange}
             value={form.email}
             placeholder='id@naver.com'
+            required
           />
         </p>
 

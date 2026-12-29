@@ -31,7 +31,7 @@ export function AlterProvider({children}) {
       .then(res => setFruitsCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
-        console.error('상품 개수 조회 실패 : ', err);
+        console.error('과일 개수 조회 실패 : ', err);
         setFruitsCount(0);
       });
 
@@ -40,7 +40,7 @@ export function AlterProvider({children}) {
       .then(res => setBookstoreCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
-        console.error('상품 개수 조회 실패 : ', err);
+        console.error('서점 개수 조회 실패 : ', err);
         setBookstoreCount(0);
       });
 
@@ -49,7 +49,7 @@ export function AlterProvider({children}) {
       .then(res => setNoodleCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
-        console.error('상품 개수 조회 실패 : ', err);
+        console.error('면류 개수 조회 실패 : ', err);
         setNoodleCount(0);
       });
 
@@ -58,25 +58,25 @@ export function AlterProvider({children}) {
       .then(res => setQnaCount(res.data.length))
       .catch(err => {
         if(axios.isCancel(err)) return;
-        console.error('상품 개수 조회 실패 : ', err);
+        console.error('문의 개수 조회 실패 : ', err);
         setQnaCount(0);
       });
 
     axios
       .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login')
-      .then(res => setLoginCount(res.data.length))
+      .then(res => setLoginCount(res.data.count ?? res.data.length ?? 0))
       .catch(err => {
         if(axios.isCancel(err)) return;
-        console.error('상품 개수 조회 실패 : ', err);
+        console.error('회원1 개수 조회 실패 : ', err);
         setLoginCount(0);
       });
       
     axios
       .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login2')
-      .then(res => setLogin2Count(res.data.length))
+      .then(res => setLogin2Count(res.data.count ?? res.data.length ?? 0))
       .catch(err => {
         if(axios.isCancel(err)) return;
-        console.error('상품 개수 조회 실패 : ', err);
+        console.error('회원2 개수 조회 실패 : ', err);
         setLogin2Count(0);
       });
   },[]); // db 가져오기는 한번만 실행

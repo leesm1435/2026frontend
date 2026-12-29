@@ -1,10 +1,11 @@
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import React, { useContext, useEffect, useState } from 'react'
+import AlterContext from './AlterContext';
 import newicon from '../asset/images/newicon.gif'
-function QuestionList() {
+function QuestionList({ refreshKey = 0 }) {
   // 1. 가져올 데이터 변수 선언
   const [data, setData] = useState([]);
+  const { setQnaCount } = useContext(AlterContext);
   
   // 페이지번호 초기값
   const [currentPage, setCurrentPage] = useState(1); //초기값
@@ -15,36 +16,39 @@ function QuestionList() {
   const totalPage = Math.ceil(data.length/itemPerPage);
   let startPage = Math.max(1, currentPage-2);
   let lastPage = Math.min(totalPage, startPage+4);
+  startPage = Math.max(1, lastPage-4);
   const pageNumbers = Array.from({length : lastPage - startPage +1}, (_,i) => startPage+i);
 
 
   // 2. question db에 등록된글 조회하여 가져오기
-  const loadData = (e) => {
+  const loadData = () => {
     axios
       .get('https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/api/question')
-      .then(res => setData(res.data))
+      .then(res => {
+        setData(res.data);
+        setQnaCount(res.data.length);
+      })
       .catch(err => console.log(err))
   }
 
-  // 3. 현재 컴포는트 실행시 한번만 데이터 불러오기
+  // 3. 현재 컴포넌트 실행 및 신규 문의 등록 시 데이터 불러오기
   useEffect (() => {
     loadData();
-  },[]); // []번 배열일 경우 loadData 한번만 불러옴
+  },[refreshKey]);
 
-// 날짜 형식 변환 함수
-// 날짜 형식 변환 함수
+  // 4. 날짜 데이터에서 시간을 뺀 날짜만 표시하기 위한 함수
 const formatDate = (date) => {
-  const dateString = String(date).substring(0, 10);
-  const [year, month, day] = dateString.split('-');
-
-  return `${year}. ${month}. ${day}.`;
+  if (!date) return '-';
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return '-';
+  return d.toLocaleDateString('ko-KR', {
+    timeZone: 'Asia/Seoul'
+  });
 }
 
-// 오늘 날짜 (한국 시간)
-const today = new Date().toLocaleDateString('sv-SE', {
+const today = new Date().toLocaleDateString('ko-KR', {
   timeZone: 'Asia/Seoul'
-}).replaceAll('-', '.').replace(/^(\d{4})\.(\d{2})\.(\d{2})$/, '$1. $2. $3.');
-
+});
   return (
     <section className='qnalist'>
       <h2>관리자 페이지 - 문의하기 </h2>

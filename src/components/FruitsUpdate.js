@@ -51,7 +51,7 @@ function FruitsUpdate() {
 
   return (
     <section>
-      <h2>fruits테이블 DB입력을 위한 페이지</h2>
+      <h2>fruits테이블 DB수정을 위한 페이지</h2>
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor='num'>코드번호 : </label>
@@ -65,17 +65,17 @@ function FruitsUpdate() {
 
         <div>
           <label htmlFor='price'>가격 : </label>
-          <input type='Number' name='price' id='price' value={form.price} onChange={handleChange} />
+          <input type='number' name='price' id='price' value={form.price} onChange={handleChange} required />
         </div>
 
         <div>
           <label htmlFor='color'>색상 : </label>
-          <input type='text' name='color' id='color' value={form.color} onChange={handleChange} />
+          <input type='text' name='color' id='color' value={form.color} onChange={handleChange} required />
         </div>
 
         <div>
           <label htmlFor='country'>원산지 : </label>
-          <input type='text' name='country' id='country' value={form.country} onChange={handleChange} />
+          <input type='text' name='country' id='country' value={form.country} onChange={handleChange} required />
         </div>
 
         <button type='submit' className='btn insert_btn'>수정하기</button>

@@ -41,17 +41,17 @@ function GoodsCreate() {
       <form onSubmit={handleSubmit}>
         <p>
           <label htmlFor='g_code'>상품코드 : </label>
-          <input type='text' name='g_code' id='g_code' value={form.g_code} onChange={handleChange}/>
+          <input type='text' name='g_code' id='g_code' value={form.g_code} onChange={handleChange} required/>
         </p>
         
         <p>
         <label htmlFor='g_name'>상품명 : </label>
-        <input type='text' name='g_name' id='g_name' value={form.g_name} onChange={handleChange} />
+        <input type='text' name='g_name' id='g_name' value={form.g_name} onChange={handleChange} required />
         </p>
 
         <p>
         <label htmlFor='g_cost'>상품가격 : </label>
-        <input type='Number' name='g_cost' id='g_cost' value={form.g_cost} onChange={handleChange} />
+        <input type='number' name='g_cost' id='g_cost' value={form.g_cost} onChange={handleChange} required />
         </p>
 
         <button type='submit' className='btn insert_btn'>등록하기</button>

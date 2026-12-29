@@ -20,7 +20,7 @@ function BookStore() {
     setCurrentPage(1);
   }
 
-  const filterData = data.filter(item => `${item.AREA1} ${item.AREA2} ${item.AREA3}`.toLowerCase().includes(keyword.toLowerCase()));
+  const filterData = data.filter(item => `${item.AREA1 ?? ''} ${item.AREA2 ?? ''} ${item.AREA3 ?? ''}`.toLowerCase().includes(keyword.toLowerCase()));
 
   const handleKeyDown = (e) => {
     if(e.key === 'Enter') {
@@ -37,6 +37,7 @@ function BookStore() {
 
   let startPage = Math.max(1, currentPage-2);
   let lastPage = Math.min(totalPage, startPage+4);
+  startPage = Math.max(1, lastPage-4);
 
 
   const pageNumbers = Array.from({length : lastPage-startPage+1}, (_,i) => startPage+i);
@@ -66,7 +67,10 @@ function BookStore() {
         alert('데이터가 성공적으로 삭제되었습니다.')
         loadData();
       })
-      .catch(err => console.log(err));
+      .catch(err => {
+        console.log(err);
+        alert('삭제에 실패했습니다.');
+      });
     }
   }
 
@@ -192,7 +196,7 @@ function BookStore() {
       <div style={{width:'760px', textAlign:'center', marginTop:'10px'}}>
         <input 
           type='search'
-          placeholder='상품명 검색'
+          placeholder='지역명 검색'
           value={inputKeyword}
           onChange={(e) => setInputKeyword(e.target.value)}
           onKeyDown={handleKeyDown}

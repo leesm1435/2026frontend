@@ -18,10 +18,10 @@ function Login2() {
   
   const loadData = () => {
     axios
-      .get("http://localhost:9070/login2") // 해당주소로 요청한 json데이터 파일을 db에서 가져옵니다.
+      .get("https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/login2") // 해당주소로 요청한 json데이터 파일을 db에서 가져옵니다.
       .then((res) => {
         // 성공시 내용 작성
-        setLogin2Count(res.data.length);
+        setLogin2Count(res.data.count ?? res.data.length ?? 0);
       })
       .catch((err) => console.log(err)); // 살패시 내용 작성
   };
@@ -72,9 +72,11 @@ function Login2() {
             type='text'
             name='username'
             id='username'
+            value={form.username}
             onChange={handleChange}
             placeholder='아이디를 입력하세요'
             className='input_text'
+            required
           />
         </p>
 
@@ -84,9 +86,11 @@ function Login2() {
             type='password'
             name='password'
             id='password'
+            value={form.password}
             onChange={handleChange}
             className='input_text'
             placeholder='패스워드를 입력하세요'
+            required
           />
         </p>
 

@@ -37,7 +37,7 @@ function Join() {
       return;
     }
 
-    if(form.password.length<4 || !form.password) { // 비멀번호 4자 이상으로 작성하게
+    if(!form.password || form.password.length < 4) { // 비밀번호 4자 이상으로 작성하게
       setError('비밀번호는 4자 이상으로 입력하세요');
       return;
     }
@@ -105,7 +105,7 @@ function Join() {
         </p>
         
         <p>
-          <label htmlFor='confirmpassword'>패스워드</label>
+          <label htmlFor='confirmpassword'>패스워드 확인</label>
           <input
             type='password'
             id='confirmpassword'
@@ -127,7 +127,7 @@ function Join() {
         {/* &&조건부 렌더링 공식 : 조건에 맞으면 실행 */}
 
         {/* 회원가입이 성공이면 초록색 문자로 출력 */}
-        {success&& <p style={{color:'#0f0'}}>{success}</p>}
+        {success&& <p style={{color:'#15803D'}}>{success}</p>}
       </form>
     </section>
   )

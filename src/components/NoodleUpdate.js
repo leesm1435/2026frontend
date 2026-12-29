@@ -89,6 +89,7 @@ function NoodleUpdate() {
             id='company'
             value={form.company}
             onChange={handleChange}
+            required
           />
         </div>
 
@@ -100,6 +101,7 @@ function NoodleUpdate() {
             id='kind'
             value={form.kind}
             onChange={handleChange}
+            required
           />
         </div>
 
@@ -111,6 +113,7 @@ function NoodleUpdate() {
             id='price'
             value={form.price}
             onChange={handleChange}
+            required
           />
         </div>
 
@@ -122,6 +125,7 @@ function NoodleUpdate() {
             id='e_date'
             value={form.e_date ? form.e_date.substring(0, 10) : ''}
             onChange={handleChange}
+            required
           />
         </div>
 

@@ -51,7 +51,7 @@ function BookStoreUpdate() {
   const {CODE} = useParams();
   useEffect(() => {
     axios
-      .get(`http://localhost:9070/bookstore/${CODE}`)
+      .get(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/bookstore/${CODE}`)
       .then((res) => {
         console.log('서버 응답 값 : ', res.data);
 
@@ -96,7 +96,7 @@ function BookStoreUpdate() {
     e.preventDefault();
 
     axios
-      .put(`http://localhost:9070/bookstore/${CODE}`, {
+      .put(`https://port-0-backend-my6r1289096ab89b.sel3.cloudtype.app/bookstore/${CODE}`, {
         NAME: form.NAME,
         AREA1: form.AREA1,
         AREA2: form.AREA2,
@@ -235,7 +235,7 @@ function BookStoreUpdate() {
 
         <div>
           <button type="submit" className="btn insert_btn">
-            등록하기
+            수정하기
           </button>
         </div>
       </form>

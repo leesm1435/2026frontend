@@ -60,6 +60,7 @@ function NoodleCreate() {
             id='company'
             value={form.company}
             onChange={handleChange}
+            required
           />
         </div>
 
@@ -71,6 +72,7 @@ function NoodleCreate() {
             id='kind'
             value={form.kind}
             onChange={handleChange}
+            required
           />
         </div>
 
@@ -82,6 +84,7 @@ function NoodleCreate() {
             id='price'
             value={form.price}
             onChange={handleChange}
+            required
           />
         </div>
 
@@ -93,6 +96,7 @@ function NoodleCreate() {
             id='e_date'
             value={form.e_date}
             onChange={handleChange}
+            required
           />
         </div>
 

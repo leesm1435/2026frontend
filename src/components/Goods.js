@@ -29,7 +29,7 @@ function Goods() {
   }
 
   // 검색어과 포함된 데이터만 필터링하기
-  const filterData = data.filter(item => item.g_name.toLowerCase().includes(keyword.toLowerCase()));
+  const filterData = data.filter(item => (item.g_name ?? '').toLowerCase().includes(keyword.toLowerCase()));
 
   // 엔터키 누르면 검색됨
   const handleKeyDown = (e) => {
@@ -66,7 +66,10 @@ function Goods() {
           loadData(); // 데이터 삭제가 이루어지면 목록을 다시 갱신해야합니다.
         })
         //통신이 실패일 경우 아래 내용을 실행함
-        .catch(err => console.log(err));
+        .catch(err => {
+          console.log(err);
+          alert('삭제에 실패했습니다.');
+        });
     } 
   };
 
@@ -86,6 +89,7 @@ function Goods() {
   // 시작번호와 끝번호를 계산
   let startPage = Math.max(1, currentPage-2);
   let lastPage = Math.min(totalPage, startPage+4);
+  startPage = Math.max(1, lastPage-4);
 
   // 페이지 번호 배열(1~5)까지 동적으로 변화되도록 변경해야, 또는 totalPages까지 제한 가능
   const pageNumbers = Array.from({length : lastPage-startPage+1}, (_,i) => startPage+i);

@@ -53,8 +53,8 @@ function BookStoreCreate() {
 
     setForm((prev) => ({
       ...prev,
-      // 삼항 조건 연산자를 사용하여 값이 book_cnt일 경우 숫자형으로 변환
-      [name]: name==='BOOK_CNT'?Number(value):value,
+      // 삼항 조건 연산자를 사용하여 값이 book_cnt일 경우 숫자형으로 변환 (빈 값 유지)
+      [name]: name === 'BOOK_CNT' ? (value === '' ? '' : Number(value)) : value,
 
       ...(name === 'AREA1' && {
         AREA2: '',
@@ -131,17 +131,17 @@ function BookStoreCreate() {
 
         <div>
           <label htmlFor='BOOK_CNT'>상품개수 : </label>
-          <input type='number' name='BOOK_CNT' id='BOOK_CNT' value={form.BOOK_CNT} onChange={handleChange} />
+          <input type='number' name='BOOK_CNT' id='BOOK_CNT' value={form.BOOK_CNT} onChange={handleChange} required />
         </div>
 
         <div>
           <label htmlFor='OWNER_NM'>대표자명 : </label>
-          <input type='text' name='OWNER_NM' id='OWNER_NM' value={form.OWNER_NM} onChange={handleChange} />
+          <input type='text' name='OWNER_NM' id='OWNER_NM' value={form.OWNER_NM} onChange={handleChange} required />
         </div>
 
         <div>
           <label htmlFor='TEL_NUM'>전화번호 : </label>
-          <input type='tel' name='TEL_NUM' id='TEL_NUM' value={form.TEL_NUM} onChange={handleChange} placeholder='02-1234-5678'/>
+          <input type='tel' name='TEL_NUM' id='TEL_NUM' value={form.TEL_NUM} onChange={handleChange} placeholder='02-1234-5678' required />
         </div>
         
         <div>
